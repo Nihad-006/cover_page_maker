@@ -51,7 +51,7 @@ button.p{background:var(--ac);border-color:var(--ac);color:#fff}
   header,.panel{display:none!important}
   main{display:block;padding:0}
   .stage{box-shadow:none;height:auto!important;overflow:visible;border-radius:0}
-  .page{transform:none!important;width:210mm;height:297mm;zoom:calc(210mm / 794px)}
+  .page{transform:none!important;width:210mm;height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -100,7 +100,7 @@ F.forEach(function(f,i){
   h+='<label for="f_'+f[1]+'">'+f[0]+'</label>'+(f[2]==='a'?'<textarea id="f_'+f[1]+'"></textarea>':'<input type="text" id="f_'+f[1]+'">');
 });
 h+='<h2>Logo</h2><input type="file" id="logoFile" accept="image/*"><div class="row" style="margin-top:8px"><button id="resetLogo" type="button">Use Sylhet logo</button></div>';
-h+='<h2>Export</h2><button class="p" type="button" id="expHint">How to save as PDF</button><p class="hint" id="hint" hidden>Open the artifact’s Export menu and choose PDF. The page is set up as A4 with no margins.</p>';
+h+='<h2>Export</h2><button class="p" type="button" id="expHint">Save as PDF</button><p class="hint" id="hint" hidden>In the print window choose Destination: Save as PDF, Margins: None, and turn on Background graphics. If no print window opens, use your browser’s Print option (Ctrl/Cmd + P).</p>';
 form.innerHTML=h;
 var logoSrc=gear;
 function $(i){return document.getElementById(i)}
@@ -122,7 +122,7 @@ $('logoFile').addEventListener('change',function(ev){
   var r=new FileReader();r.onload=function(){logoSrc=r.result;render()};r.readAsDataURL(file);
 });
 $('resetLogo').addEventListener('click',function(){logoSrc=gear;$('logoFile').value='';render()});
-$('expHint').addEventListener('click',function(){$('hint').hidden=false});
+$('expHint').addEventListener('click',function(){$('hint').hidden=false;try{window.print()}catch(e){}});
 function fit(){
   var st=$('stage'),pg=$('page');
   var s=Math.min(1,st.clientWidth/794);
