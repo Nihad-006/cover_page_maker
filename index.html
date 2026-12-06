@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cover Page Maker</title>
-<link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Patrick+Hand&family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f4f2;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--bd:#d8d8d3;--ac:#8c1c2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--card:#222226;--tx:#ececea;--mut:#9a9a95;--bd:#3a3a40;--ac:#e0707f}}
@@ -28,23 +28,29 @@ button.p{background:var(--ac);border-color:var(--ac);color:#fff}
 .hint{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.4}
 .stage{overflow:hidden;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff}
 /* paper */
-.page{width:794px;height:1123px;background:#fff;color:#000;position:relative;transform-origin:top left;font-family:"Times New Roman",Times,serif;overflow:hidden}
+.page{width:794px;height:1123px;background:#fff;color:#000;position:relative;transform-origin:top left;--hf:"Almendra SC",Georgia,serif;--bf:"Times New Roman",Times,serif;--sf:"Patrick Hand","Comic Sans MS",cursive;font-family:var(--bf);overflow:hidden}
 .frame{position:absolute;inset:22px;border:3px double #000}
 .wm{position:absolute;left:50%;top:56%;width:640px;height:640px;transform:translate(-50%,-50%);opacity:.13;object-fit:contain}
 .logo{position:absolute;left:52px;top:128px;width:122px;height:122px;object-fit:contain}
 .hd{position:absolute;left:190px;right:36px;top:118px;text-align:center}
-.uni{font-family:"Almendra SC",Georgia,serif;font-weight:700;font-size:27px;line-height:1.2;margin:0}
-.dept{font-family:"Almendra SC",Georgia,serif;font-size:23px;letter-spacing:.04em;line-height:1.5;margin:12px 0 0}
+.uni{font-family:var(--hf);font-weight:700;font-size:27px;line-height:1.2;margin:0}
+.dept{font-family:var(--hf);font-size:23px;letter-spacing:.04em;line-height:1.5;margin:12px 0 0}
 .ttl{position:absolute;left:0;right:0;top:272px;text-align:center}
-.ttl span{font-family:"Almendra SC",Georgia,serif;font-weight:700;font-size:28px;background:#d9d9d9;padding:0 4px}
+.ttl span{font-family:var(--hf);font-weight:700;font-size:28px;background:#d9d9d9;padding:0 4px}
 .det{position:absolute;left:72px;right:50px;top:338px;font-weight:700;font-size:25px;line-height:1.5}
 .det div{display:grid;grid-template-columns:200px 1fr}
-.det .v{font-family:"Almendra SC",Georgia,serif;font-size:23px;text-transform:uppercase}
-.by{position:absolute;left:72px;top:712px;right:50px}
-.by h3,.to h3{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:28px;text-decoration:underline;margin:0 0 10px;font-weight:700}
+.det .v{font-family:var(--bf);font-size:25px;text-transform:uppercase}
+.by{position:absolute;left:72px;top:780px;width:280px}
+.by h3,.to h3{font-family:var(--bf);font-size:28px;text-decoration:underline;margin:0 0 10px;font-weight:700}
 .by p{margin:0;font-weight:700;font-size:23px;line-height:1.6;white-space:pre-wrap}
-.to{position:absolute;left:80px;top:882px;right:50px}
-.to p{margin:0;font-style:italic;font-weight:700;font-size:23px;line-height:1.5;white-space:pre-wrap}
+.to{position:absolute;left:370px;top:780px;right:36px}
+.to p{margin:0;font-style:normal;font-weight:700;font-size:20px;line-height:1.5;white-space:pre-wrap}
+.l2 .ttl{top:290px}
+.l2 .det{top:390px;left:96px;right:70px}
+.l2 .det div{grid-template-columns:240px 1fr}
+.l2 .by{top:820px;left:72px;right:auto;width:320px}
+.l2 .to{top:820px;left:410px;right:44px}
+.l2 .to p{font-size:20px}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff}
@@ -92,7 +98,7 @@ var F=[['Institution','uni','t'],['Department','dept','t'],['Document type','typ
 ['Course code','code','t'],['Course title','title','t'],['Assignment no.','no','t'],['Submission date','date','t'],['Remarks','remarks','t'],
 ['Your name','name','t'],['Registration no.','reg','t'],['Session','session','t'],['Submitted to (one line per row)','to','a']];
 var form=document.getElementById('form');
-var h='<h2>Header</h2>';
+var h='<h2>Layout</h2><select id="lay"><option value="">Classic (like the original)</option><option value="l2">Balanced (details lower, student and teacher side by side)</option></select><h2>Font</h2><select id=\"fnt\"><option value=\"o\">Original (decorative)</option><option value=\"c\">Classic (Times New Roman)</option><option value=\"e\">Elegant (Playfair Display)</option><option value=\"m\">Modern (Lato)</option></select><h2>Header</h2>';
 F.forEach(function(f,i){
   if(i===3)h+='<h2>Course details</h2>';
   if(i===8)h+='<h2>Student</h2>';
@@ -117,6 +123,9 @@ F.forEach(function(f){
   var e=$('f_'+f[1]);e.value=D[f[1]];
   e.addEventListener('input',function(){D[f[1]]=e.value;render()});
 });
+$('lay').addEventListener('change',function(){$('page').className='page '+$('lay').value});
+var FN={o:['"Almendra SC",Georgia,serif','"Times New Roman",Times,serif','"Patrick Hand","Comic Sans MS",cursive'],c:['"Times New Roman",Times,serif','"Times New Roman",Times,serif','"Times New Roman",Times,serif'],e:['"Playfair Display",Georgia,serif','"Playfair Display",Georgia,serif','"Playfair Display",Georgia,serif'],m:['Lato,Arial,sans-serif','Lato,Arial,sans-serif','Lato,Arial,sans-serif']};
+$('fnt').addEventListener('change',function(){var f=FN[$('fnt').value],pg=$('page');pg.style.setProperty('--hf',f[0]);pg.style.setProperty('--bf',f[1]);pg.style.setProperty('--sf',f[2])});
 $('logoFile').addEventListener('change',function(ev){
   var file=ev.target.files[0];if(!file)return;
   var r=new FileReader();r.onload=function(){logoSrc=r.result;render()};r.readAsDataURL(file);
