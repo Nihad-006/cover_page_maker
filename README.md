@@ -64,7 +64,7 @@ No. Everything stays in your browser. Close the page and it is gone, so save you
 1. উপরের লিংকে ঢুকুন।
 2. বক্সগুলোতে আপনার তথ্য লিখুন (নাম, রেজি. নং, কোর্স কোড ইত্যাদি)।
 3. পাশের প্রিভিউতে কভার পেজ দেখে নিন।
-4. **Save as PDF** চাপুন।
+4. **Save as PDF** 
 5. প্রিন্ট উইন্ডোতে **Destination: Save as PDF**, **Margins: None** দিন এবং **Background graphics** চালু করুন।
 6. **Save** চাপুন।
 
